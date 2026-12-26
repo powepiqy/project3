@@ -1,0 +1,21 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}编辑文章 · 我的个人博客{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="post-title">编辑文章</h1>
+    <p class="meta">正在修改：{{ post.title }}（作者：{{ post.owner.username }}）</p>
+    <!-- 编辑表单：先回填原标题与正文，保存后仍是原来那一条记录 -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.title.id_for_label }}">标题</label>
+        {{ form.title }}
+        <label for="{{ form.text.id_for_label }}">正文</label>
+        {{ form.text }}
+        <button type="submit" class="btn">保存修改</button>
+        <a href="{% url 'blogs:index' %}" class="btn secondary">返回首页</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}首页 · 我的个人博客{% endblock %}
+
+{% block content %}
+<!-- 作者自我介绍（首页回答“你是谁”） -->
+<div class="card">
+    <h1 class="post-title">{{ intro.name }}</h1>
+    <p>{{ intro.bio }}</p>
+</div>
+
+<!-- 博文列表：按发布时间倒序，访客无需登录即可阅读 -->
+{% for post in posts %}
+<div class="card">
+    <h2 class="post-title">{{ post.title }}</h2>
+    <div class="meta">
+        作者：{{ post.owner.username }} ｜ 发布时间：{{ post.date_added|date:"Y年m月d日 H:i" }}
+        {% if user.is_authenticated and post.owner == user %}
+            ｜ <a class="edit-link" href="{% url 'blogs:edit_post' post.id %}">编辑这篇</a>
+        {% endif %}
+    </div>
+    <div class="post-body">{{ post.text }}</div>
+</div>
+{% empty %}
+<div class="card">
+    <p>还没有发布文章，登录后即可撰写第一篇。</p>
+</div>
+{% endfor %}
+{% endblock %}

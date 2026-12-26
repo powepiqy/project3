@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
-"""项目根路由配置：把 blogs 应用的路由挂载到根路径，并接入内置登录/退出路由。"""
-from django.contrib import admin
-from django.urls import path, include
+"""blogs 应用路由：把 URL 映射到对应视图。"""
+from django.urls import path
+
+from . import views
+
+# 应用命名空间，便于反向解析，如 blogs:index
+app_name = "blogs"
 
 urlpatterns = [
-    path("admin/", admin.site.urls),                 # 管理后台
-    path("accounts/", include("django.contrib.auth.urls")),  # 内置登录/退出
-    path("", include("blogs.urls")),                 # 博客应用页面
+    path("", views.index, name="index"),            # 首页 / 博文列表（公开）
+    path("new/", views.new_post, name="new_post"),  # 发布新文章（需登录）
+    path("edit/<int:post_id>/", views.edit_post, name="edit_post"),  # 编辑文章（作者本人）
 ]

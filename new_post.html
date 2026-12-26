@@ -1,0 +1,20 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}写新文章 · 我的个人博客{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="post-title">发布新文章</h1>
+    <!-- 新增表单：提交后作者自动记为当前登录用户 -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.title.id_for_label }}">标题</label>
+        {{ form.title }}
+        <label for="{{ form.text.id_for_label }}">正文</label>
+        {{ form.text }}
+        <button type="submit" class="btn">保存并发布</button>
+        <a href="{% url 'blogs:index' %}" class="btn secondary">返回首页</a>
+    </form>
+</div>
+{% endblock %}

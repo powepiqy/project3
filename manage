@@ -1,0 +1,28 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+Django 命令行管理入口。
+用法示例：
+    python manage.py runserver          # 启动本地开发服务器
+    python manage.py makemigrations     # 由模型生成迁移文件
+    python manage.py migrate            # 把迁移写入数据库
+    python manage.py createsuperuser    # 创建超级用户（管理员）
+"""
+import os
+import sys
+
+
+def main():
+    # 指定 Django 项目配置模块（Blog 包下的 settings.py）
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Blog.settings")
+    try:
+        from django.core.management import execute_from_command_line
+    except ImportError as exc:
+        raise ImportError(
+            "未能导入 Django，请先在虚拟环境中执行 pip install -r requirements.txt。"
+        ) from exc
+    execute_from_command_line(sys.argv)
+
+
+if __name__ == "__main__":
+    main()

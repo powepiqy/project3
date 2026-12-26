@@ -1,0 +1,21 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}登录 · 我的个人博客{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="post-title">登录</h1>
+    <p class="meta">登录后才能发布或编辑文章；浏览文章无需登录。</p>
+    <!-- 内置登录表单：next 记录登录成功后要返回的页面 -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.username.id_for_label }}">用户名</label>
+        {{ form.username }}
+        <label for="{{ form.password.id_for_label }}">密码</label>
+        {{ form.password }}
+        <button type="submit" class="btn">登录</button>
+        <a href="{% url 'blogs:index' %}" class="btn secondary">返回首页</a>
+    </form>
+</div>
+{% endblock %}

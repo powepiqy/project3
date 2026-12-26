@@ -1,0 +1,9 @@
+# Python / Django 忽略文件
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.venv/
+venv/
+.env
+staticfiles/
